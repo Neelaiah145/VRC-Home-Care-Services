@@ -4652,8 +4652,8 @@ text-align: center;
   position: fixed;
   bottom: 24px;
   right: 24px;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: #FFFFFF;
   box-shadow: 0 4px 16px rgba(10, 37, 64, 0.2);
@@ -4709,8 +4709,8 @@ text-align: center;
 
 .back-to-top-inner {
   position: relative;
-  width: 37px;
-  height: 37px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--secondary);
   box-shadow: 0 2px 8px rgba(255, 102, 0, 0.35);
@@ -4726,27 +4726,27 @@ text-align: center;
 }
 
 .back-to-top .back-to-top-arrow {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   display: block;
 }
 
 @media (max-width: 600px) {
   .back-to-top {
-    bottom: 20px;
+    bottom: 18px;
     right: 18px;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
 
   .back-to-top-inner {
-    width: 33px;
-    height: 33px;
+    width: 29px;
+    height: 29px;
   }
 
   .back-to-top .back-to-top-arrow {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
   }
 }
 
@@ -4755,14 +4755,14 @@ text-align: center;
    ========================================================================== */
 .floating-whatsapp-btn {
   position: fixed;
-  bottom: 84px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
+  bottom: 80px;
+  right: 17px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #25D366;
   color: #FFFFFF;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4791,7 +4791,7 @@ text-align: center;
   background: #20BA5A;
   color: #FFFFFF;
   animation: none;
-  transform: translateY(-3px) scale(1.1);
+  transform: translateY(-3px) scale(1.08);
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
 }
 
@@ -4806,8 +4806,8 @@ text-align: center;
 }
 
 .floating-whatsapp-btn .whatsapp-icon {
-  width: 27px;
-  height: 27px;
+  width: 31px;
+  height: 31px;
   fill: #FFFFFF;
   display: block;
   transition: transform 0.2s ease;
@@ -4821,15 +4821,15 @@ text-align: center;
 @keyframes whatsappPulse {
   0% {
     transform: scale(1);
-    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
   }
   50% {
-    transform: scale(1.14);
-    box-shadow: 0 8px 26px rgba(37, 211, 102, 0.65);
+    transform: scale(1.12);
+    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.65);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
   }
 }
 
@@ -4839,11 +4839,11 @@ text-align: center;
     opacity: 0.85;
   }
   75% {
-    transform: scale(1.55);
+    transform: scale(1.5);
     opacity: 0;
   }
   100% {
-    transform: scale(1.55);
+    transform: scale(1.5);
     opacity: 0;
   }
 }
@@ -4858,7 +4858,7 @@ text-align: center;
 /* Tooltip on desktop */
 .whatsapp-tooltip {
   position: absolute;
-  right: calc(100% + 12px);
+  right: calc(100% + 14px);
   top: 50%;
   transform: translateY(-50%) translateX(6px);
   background: #0A2540;
@@ -4898,15 +4898,15 @@ text-align: center;
 /* Mobile Responsiveness */
 @media (max-width: 600px) {
   .floating-whatsapp-btn {
-    bottom: 74px;
-    right: 18px;
-    width: 44px;
-    height: 44px;
+    bottom: 68px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
   }
 
   .floating-whatsapp-btn .whatsapp-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
   }
 
   .whatsapp-tooltip {
