@@ -4750,6 +4750,170 @@ text-align: center;
   }
 }
 
+/* ==========================================================================
+   Floating WhatsApp Button (Positioned above Percentage Circle / Back to Top)
+   ========================================================================== */
+.floating-whatsapp-btn {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 998;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.2s ease;
+  animation: whatsappPulse 2s ease-in-out infinite;
+}
+
+/* Subtle pulsating outer ripple */
+.floating-whatsapp-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.6);
+  z-index: -1;
+  pointer-events: none;
+  animation: whatsappRingPulse 2s ease-out infinite;
+}
+
+.floating-whatsapp-btn:hover,
+.floating-whatsapp-btn:focus-visible {
+  background: #20BA5A;
+  color: #FFFFFF;
+  animation: none;
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.55);
+}
+
+.floating-whatsapp-btn:hover::before,
+.floating-whatsapp-btn:focus-visible::before {
+  animation: none;
+  opacity: 0;
+}
+
+.floating-whatsapp-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.floating-whatsapp-btn .whatsapp-icon {
+  width: 27px;
+  height: 27px;
+  fill: #FFFFFF;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.floating-whatsapp-btn:hover .whatsapp-icon {
+  transform: scale(1.05);
+}
+
+/* Continuous animation: continuously grows big, then small in an unbroken loop */
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    transform: scale(1.14);
+    box-shadow: 0 8px 26px rgba(37, 211, 102, 0.65);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  }
+}
+
+@keyframes whatsappRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-whatsapp-btn,
+  .floating-whatsapp-btn::before {
+    animation: none !important;
+  }
+}
+
+/* Tooltip on desktop */
+.whatsapp-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: #0A2540;
+  color: #FFFFFF;
+  font-family: var(--font-primary, system-ui, -apple-system, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(10, 37, 64, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
+}
+
+.whatsapp-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #0A2540;
+}
+
+.floating-whatsapp-btn:hover .whatsapp-tooltip,
+.floating-whatsapp-btn:focus-visible .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .floating-whatsapp-btn {
+    bottom: 74px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .floating-whatsapp-btn .whatsapp-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .whatsapp-tooltip {
+    display: none !important;
+  }
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
