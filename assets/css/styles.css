@@ -670,7 +670,10 @@ button.btn:hover .btn-flip-label span {
 }
 
 .site-header.menu-open .mobile-toggle {
-  pointer-events: auto;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .site-header.menu-open .brand-logo {
@@ -814,6 +817,12 @@ button.btn:hover .btn-flip-label span {
   flex-shrink: 0;
 }
 
+@media (min-width: 993px) {
+  .site-header .brand-logo {
+    margin-left: -2px;
+  }
+}
+
 .brand-logo picture {
   display: flex;
   align-items: center;
@@ -884,8 +893,9 @@ button.btn:hover .btn-flip-label span {
   }
 
   .mobile-drawer .brand-img-logo {
-    height: 50px;
-    max-width: 250px;
+    height: 44px;
+    max-width: 195px;
+    object-position: left center;
   }
 }
 
@@ -897,6 +907,11 @@ button.btn:hover .btn-flip-label span {
   .brand-img-logo {
     height: 44px;
     max-width: 100px;
+  }
+
+  .mobile-drawer .brand-img-logo {
+    height: 40px;
+    max-width: 180px;
   }
 }
 
@@ -1195,7 +1210,7 @@ button.btn:hover .btn-flip-label span {
   background: var(--white);
   box-shadow: -8px 0 32px rgba(18, 59, 93, 0.18);
   z-index: 1070;
-  padding: 70px 24px 30px;
+  padding: 20px 22px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1206,6 +1221,48 @@ button.btn:hover .btn-flip-label span {
 
 .mobile-drawer.open {
   right: 0;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+}
+
+.mobile-drawer-header .brand-logo {
+  min-width: 0;
+  flex: 1;
+}
+
+.mobile-drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: var(--primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), transform 0.25s ease;
+}
+
+.mobile-drawer-close svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.mobile-drawer-close:hover,
+.mobile-drawer-close:focus-visible {
+  background: var(--secondary);
+  color: #FFFFFF;
+  transform: rotate(90deg);
 }
 
 .mobile-drawer-overlay {

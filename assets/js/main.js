@@ -119,6 +119,7 @@ function initNavbar() {
   const header = document.querySelector('.site-header');
   const mobileToggle = document.querySelector('.mobile-toggle');
   const mobileDrawer = document.querySelector('.mobile-drawer');
+  const mobileDrawerClose = document.querySelector('.mobile-drawer-close');
   const overlay = document.querySelector('.mobile-drawer-overlay');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
@@ -161,9 +162,19 @@ function initNavbar() {
     mobileToggle.addEventListener('click', () => toggleMobileMenu());
   }
 
+  if (mobileDrawerClose) {
+    mobileDrawerClose.addEventListener('click', () => toggleMobileMenu(false));
+  }
+
   if (overlay) {
     overlay.addEventListener('click', () => toggleMobileMenu(false));
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && mobileDrawer.classList.contains('open')) {
+      toggleMobileMenu(false);
+    }
+  });
 
   // Clean hash from URL on page load so #home does not clutter address bar
   if (window.location.hash === '#home' || window.location.hash === '#') {
